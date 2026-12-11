@@ -3,6 +3,11 @@ FROM condaforge/miniforge3:26.7.2-0 AS build
 
 WORKDIR /app
 
+# Compilers for packages with no prebuilt wheel (ncls and sorted_nearest on arm64).
+# This stage is discarded, so they are not in the final image.
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential && \
+    rm -rf /var/lib/apt/lists/*
+
 # Copy only the environment definition first
 COPY environment.yml /app/environment.yml
 
