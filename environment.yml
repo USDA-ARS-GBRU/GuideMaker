@@ -7,8 +7,18 @@ dependencies:
   - python=3.12.14
 
   # Critical Data Pinnings
-  - pandas >=2.1.1,<2.2
-  - numpy >=1.25.2,<2.0
+  # pyarrow >=26 requires NumPy >=2; pandas >=2.2.2 is the first release that supports NumPy 2.
+  - numpy >=2.0,<3
+  - pandas >=2.2.2,<2.3
+
+  # Security floors. These are installed from conda-forge so they link the shared
+  # Brotli/libwebp/nghttp2 libraries instead of bundling their own copies (PyPI wheels of
+  # pyarrow and Pillow bundle Brotli 1.2.0 or older).
+  - pyarrow >=26.0.1          # CVE-2026-111497 (Brotli decoder out-of-bounds write)
+  - pillow >=12               # CVE-2023-4863 (libwebp) fixed in Pillow >=10.0.1
+  - libbrotlidec >=1.2.1      # CVE-2026-111497
+  - libwebp-base >=1.3.2      # CVE-2023-4863
+  - libnghttp2 >=1.57.0       # CVE-2023-44487 (HTTP/2 rapid reset)
 
   # Heavy C++ / Structural Packages (Safe via Conda/Mamba)
   - pyranges >=0.0.130
