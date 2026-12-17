@@ -374,7 +374,16 @@ def main(arglist: list = None):
     *Guidemaker was created by the United States Department of Agriculture - Agricultural Research Service (USDA-ARS). As a work of the United States Government this software is available under the CC0 1.0 Universal Public Domain Dedication (CC0 1.0)*
 
     """)
-    
+
+    st.markdown("""
+     ##### Citation information
+
+     Ravin Poudel, Lidimarie Trujillo Rodriguez, Christopher R Reisch, Adam R. Rivers, GuideMaker: Software to design CRISPR-Cas guide RNA pools in non-model genomes, GigaScience, Volume 11, 2022, giac007, https://doi.org/10.1093/gigascience/giac007
+
+    """)
+
+    st.markdown("---")
+    st.caption(f"GuideMaker version {guidemaker.__version__}")
 
     # Cleanup session-specific files
     try:

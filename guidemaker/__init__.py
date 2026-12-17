@@ -1,6 +1,6 @@
 """GuideMaker: Software to design gRNAs pools in non-model genomes and CRISPR-Cas systems."""
 
-import importlib_resources
+from importlib import resources as importlib_resources
 from .core import *
 from .cli import *
 from .definitions import *
@@ -11,7 +11,7 @@ from .doench_featurization import *
 CONFIG_PATH = importlib_resources.files('guidemaker') / 'data/config_default.yaml'
 APP_PARAMETER_IMG = importlib_resources.files('guidemaker') / 'data/parameters.png'
 APP_EXPERIMENT_FILE = importlib_resources.files('guidemaker') / 'data/PooledCRISPRExperiments.md'
-WEB_APP = importlib_resources.files('guidemaker') / 'data/app.py'
+WEB_APP = importlib_resources.files('guidemaker') / 'app.py'
 
 __all__ = ["core", "cli", "definitions", "doench_featurization", "doench_predict", "cfd_score_calculator"]
 

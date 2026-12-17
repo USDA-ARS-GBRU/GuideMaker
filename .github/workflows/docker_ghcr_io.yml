@@ -21,6 +21,14 @@ jobs:
       # We must check out the code so the metadata engine can read your Git reference states
       - name: Checkout Repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Compute version from git tags
+        id: ver
+        run: |
+          v=$(git describe --tags --always | sed 's/^v//; s/-\([0-9]*\)-g/+\1.g/')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
 
       # Required to emulate the ARM64 environment during cross-compilation
       - name: Set up QEMU
@@ -64,6 +72,7 @@ jobs:
           push: true
           # Rebuild every layer so OS/conda security updates are actually picked up
           no-cache: true
+          build-args: GUIDEMAKER_VERSION=${{ steps.ver.outputs.version }}
           platforms: linux/amd64,linux/arm64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
