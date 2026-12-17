@@ -52,7 +52,7 @@ jobs:
       # Pinned to the commit of trivy-action v0.35.0, which Aqua lists as unaffected by the
       # March 2026 supply-chain compromise (GHSA-69fq-xp46-6x23). Do not switch to a tag.
       - name: Trivy report (high and critical)
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: guidemaker:scan
           version: v0.69.3
@@ -62,7 +62,7 @@ jobs:
           exit-code: "0"
 
       - name: Trivy full results (JSON)
-        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
         with:
           image-ref: guidemaker:scan
           version: v0.69.3
