@@ -1,0 +1,25 @@
+# Keep dev artifacts and local files out of the build context and the image
+.git
+.github
+.venv
+.idea
+.vscode
+.DS_Store
+**/__pycache__
+*.pyc
+*.egg-info
+build
+dist
+target
+site
+docs
+mkdocs.yml
+htmlcov
+.coverage
+coverage.xml
+*.patch
+tests/*.ipynb
+benchmark_interval_math.py
+.agents
+.aws
+.pytest_cache

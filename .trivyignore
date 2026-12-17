@@ -1,0 +1,4 @@
+# Trivy reads pip's vendored-library list (pip/_vendor/bom.cdx.json) as an installed
+# setuptools 70.3.0. The real setuptools in /env is 84.2.1 (fixed in 78.1.1), and pip vendors
+# only pkg_resources, not the PackageIndex code this CVE affects.
+CVE-2025-47273

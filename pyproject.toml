@@ -28,14 +28,16 @@ dependencies = [
     "pyyaml>=6.0.1",
     "regex>=2020.11.13",
     "altair>=5.1.1",
-    "jsonschema>=4.19.0",
     "streamlit>=1.62.0",         # ⬅️ Updated to match your working version
     "streamlit-tags>=1.2.8",
+    "onnxruntime>=1.15.1"
+]
+
+[project.optional-dependencies]
+dev = [
     "pytest>=7.4",
     "pytest-cov>=4.1",
     "pdoc3>=0.10.0",
-    "onnxruntime>=1.15.1",
-    "importlib-resources>=6.0"
 ]
 
 [project.urls]
@@ -49,7 +51,7 @@ packages = ["guidemaker"]
 include-package-data = true
 zip-safe = false
 
-[tool.setuptools-scm]
+[tool.setuptools_scm]
 # This automatically generates a clean version file at build time so your package can read its own version
 write_to = "guidemaker/_version.py"
 

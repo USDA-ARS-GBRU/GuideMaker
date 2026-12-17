@@ -15,6 +15,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Compute version from git tags
+        id: ver
+        run: |
+          v=$(git describe --tags --always | sed 's/^v//; s/-\([0-9]*\)-g/+\1.g/')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
@@ -28,6 +36,7 @@ jobs:
           load: true
           push: false
           no-cache: true
+          build-args: GUIDEMAKER_VERSION=${{ steps.ver.outputs.version }}
           tags: guidemaker:scan
 
       # Trivy does not look for vulnerabilities in conda packages or in .so files bundled

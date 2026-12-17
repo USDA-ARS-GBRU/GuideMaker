@@ -33,57 +33,72 @@ GuideMaker can be easily accessed via:
 
 ## 3.Command Line
 
+GuideMaker requires **Python 3.11 or later** (the Docker image uses 3.12). It no longer needs `bedtools` or any other external program. The nearest-neighbor search library (`nmslib`) needs a CPU with AVX instructions, which nearly all modern x86-64 computers have.
+
 GuideMaker can be installed from:
 
-### Docker image (prefered method)
+### Docker image (preferred method)
 
-Guidemaker is available at the Github Container Registry (https://github.com/orgs/USDA-ARS-GBRU/packages?repo_name=GuideMaker)
+The image is published to the GitHub Container Registry (https://github.com/orgs/USDA-ARS-GBRU/packages?repo_name=GuideMaker). It is built on a patched Ubuntu 24.04 base, runs as a non-root user and is scanned for known vulnerabilities on every pull request. The image name still ends in `-avx` for compatibility with earlier releases.
 
 ```bash
-
-# AVX Version
 docker pull ghcr.io/usda-ars-gbru/guidemaker-avx
-
 ```
+
+See [Running the docker image](#running-the-docker-image) below for usage.
 
 ### Bioconda
 
+The Bioconda package may lag behind the latest release. Check the version it installs with `guidemaker -V`.
+
 ```bash
 # Create a conda environment and install GuideMaker via Bioconda.
+conda create --channel conda-forge --channel bioconda --name gmenv guidemaker
 
-conda create  --channel conda-forge --channel bioconda  --name gmenv guidemaker
-
-# Activate conda env
-mamba  activate gmenv
+# Activate the conda env
+conda activate gmenv
 
 # Test the installation
 guidemaker -h
-
 ```
 
-### [Github](https://github.com/USDA-ARS-GBRU/GuideMaker)
+### [GitHub](https://github.com/USDA-ARS-GBRU/GuideMaker)
+
+Install from source to get the latest code:
 
 ```bash
-    # Create a conda environment and install dependencies
-   conda create -n gmenv pip python=3.12
-    conda activate gmenv
+# Create a conda environment with a supported Python
+conda create -n gmenv -c conda-forge pip python=3.12
+conda activate gmenv
 
-    git clone https://github.com/USDA-ARS-GBRU/GuideMaker.git
-    cd GuideMaker
-    pip install .
+git clone https://github.com/USDA-ARS-GBRU/GuideMaker.git
+cd GuideMaker
+pip install .
 
-    # check if the installation works
-    guidemaker -h
+# check if the installation works
+guidemaker -h
+```
+
+The version is read from the git tags, so install from a git clone, not from a downloaded zip archive. For development and running the tests, also install the `dev` extra:
+
+```bash
+pip install ".[dev]"
+pytest tests
 ```
 
 ### Dependencies
 
+These are installed automatically by `pip install .` (see `pyproject.toml` for versions):
+
 *   ``pyranges``
 *   ``NMSLib``
 *   ``Biopython``
-*   ``Pandas``
-*   ``Streamlit for webapp``
-*   ``altair for plotting``
+*   ``NumPy`` (2.x) and ``Pandas``
+*   ``onnxruntime`` (Doench on-target scores)
+*   ``Streamlit`` (web app)
+*   ``altair`` for plotting
+
+``pyarrow`` and ``Pillow`` are also required with minimum versions that include security fixes.
 
 
 
@@ -169,35 +184,48 @@ unique in each guide is 11 nucleotides.
 
 ## 4. Running Web App locally
 
-To run the web app locally, you first need to complete the command line installation described above.
-
-If the path of the `app.py` differs from the one displayed below, you can locate the path by first running `guidemaker --help`. Script to run the web app locally is available at the bottom of the help command output. If you need to upload larger genomes you can change the `server.maxUploadSize` parameter which id in MB.
+To run the web app locally, first complete the command line installation described above. The script that runs the web app is shown at the bottom of the `guidemaker -h` output. If you need to upload larger genomes you can change the `server.maxUploadSize` parameter, which is in MB.
 
 ```bash
 
-streamlit run /[user path prefix]/guidemaker/data/app.py --server.maxUploadSize 500
+streamlit run /[path to your install]/guidemaker/app.py --server.maxUploadSize 500
 
 ```
+The version of GuideMaker is shown at the bottom of the page.
+
 ![Image of GuideMaker Web App](https://raw.githubusercontent.com/USDA-ARS-GBRU/GuideMaker/main/guidemaker/data/scinet.png)
 
 ## Running the docker image
 
-Command line usage: on a computer with AVX (most modern computers) you can run these commands:
+Command line usage: mount a local folder so the container can read your genome and write results (here the current directory, which must be writable), and pass the `guidemaker` command:
 
 ```bash
+docker pull ghcr.io/usda-ars-gbru/guidemaker-avx
+docker run --rm ghcr.io/usda-ars-gbru/guidemaker-avx guidemaker -h
 
-docker pull  docker pull ghcr.io/usda-ars-gbru/guidemaker-avx
-docker run  -it ghcr.io/usda-ars-gbru/guidemaker-avx guidemaker -h
+# Example: run on a genome in the current directory, writing results to ./OUTDIR.
+# --user makes the files belong to you instead of the container's user.
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/data -w /data \
+    ghcr.io/usda-ars-gbru/guidemaker-avx \
+    guidemaker -i Carsonella_ruddii.gbk -p NGG -o OUTDIR
 ```
 
-
-Web App usage: on a computer with AVX (most modern computers) you can run these commands:
+Web App usage:
 
 ```bash
-docker pull  docker pull ghcr.io/usda-ars-gbru/guidemaker-avx
-docker run -p8501:8501 -it ghcr.io/usda-ars-gbru/guidemaker-avx
+docker run --rm -p 8501:8501 ghcr.io/usda-ars-gbru/guidemaker-avx
 ```
-Now if you open your browser you can access the app at `http://127.0.0.1:8501`
+Now if you open your browser you can access the app at `http://127.0.0.1:8501`.
+
+To build the image yourself, from the repository root:
+
+```bash
+docker build -f docker-images/Dockerfile \
+  --build-arg GUIDEMAKER_VERSION=$(git describe --tags | sed 's/^v//; s/-\([0-9]*\)-g/+\1.g/') \
+  -t guidemaker:local .
+docker run --rm -p 8501:8501 guidemaker:local
+```
+The `GUIDEMAKER_VERSION` argument sets the version shown in the app. Without it the image reports 0.0.0. On Apple Silicon add `--platform linux/amd64` to build and run the x86-64 image.
 
 
 

@@ -17,7 +17,11 @@ RUN mamba env create -p /env -f /app/environment.yml && \
 
 ENV PATH=/env/bin:$PATH
 
-# Copy source code and install the package
+# Copy source code and install the package. .git is not in the build context, so
+# setuptools-scm cannot read the version; the build passes it in, e.g.
+#   --build-arg GUIDEMAKER_VERSION=$(git describe --tags | sed 's/^v//; s/-\([0-9]*\)-g/+\1.g/')
+ARG GUIDEMAKER_VERSION=0.0.0
+ENV SETUPTOOLS_SCM_PRETEND_VERSION=$GUIDEMAKER_VERSION
 COPY . /app
 RUN pip install --no-cache-dir --root-user-action=ignore .
 

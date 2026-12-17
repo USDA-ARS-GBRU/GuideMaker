@@ -1,7 +1,6 @@
 name: guidemakerenv
 channels:
   - conda-forge
-  - bioconda
 dependencies:
   # Core Language Runtime
   - python=3.12.14
@@ -20,7 +19,5 @@ dependencies:
   - libwebp-base >=1.3.2      # CVE-2023-4863
   - libnghttp2 >=1.57.0       # CVE-2023-44487 (HTTP/2 rapid reset)
 
-  # Heavy C++ / Structural Packages (Safe via Conda/Mamba)
-  - pyranges >=0.0.130
-  - biopython >=1.81
-  - onnxruntime >=1.15.1
+  # Everything else (pyranges, biopython, onnxruntime, streamlit, ...) is installed from
+  # pyproject.toml by `pip install .`; pyranges is only on bioconda, so it comes from PyPI.

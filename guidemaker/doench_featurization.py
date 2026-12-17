@@ -311,9 +311,6 @@ def organism_feature(data):
     """
     organism = np.array(data["Organism"].values)
     feat = pd.DataFrame(pd.DataFrame(organism))
-    import pdb
-
-    pdb.set_trace()
     return feat
 
 
