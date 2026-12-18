@@ -45,7 +45,7 @@ style="font-family:Hoefler Text;
 	color: "black"
 	>After the experiment, the cells are collected and DNA is isolated. The target sequence is then amplified and adaptors for high-throughput sequencing added. Several data analysis pipelines have been developed to identify target sequences over-represented or under-represented in the pool. The manuscript by Wang et al. (2019) provides a protocol for using a high-quality tool with these capabilities. 
  </div>
-<h3 style="color: #003087">Citation</h3>
+
 <div
 style="font-family:Hoefler Text;
 	font-size: 14px;

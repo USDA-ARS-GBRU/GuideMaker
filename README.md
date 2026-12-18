@@ -33,16 +33,16 @@ GuideMaker can be easily accessed via:
 
 ## 3.Command Line
 
-GuideMaker requires **Python 3.11 or later** (the Docker image uses 3.12). It no longer needs `bedtools` or any other external program. The nearest-neighbor search library (`nmslib`) needs a CPU with AVX instructions, which nearly all modern x86-64 computers have.
+GuideMaker requires **Python 3.11 or later** (the Docker image uses 3.12). It no longer needs `bedtools` or any other external program. The published Docker image and a standard `pip install` use the portable build of the nearest-neighbor search library (`nmslib`), which does not require AVX.
 
 GuideMaker can be installed from:
 
 ### Docker image (preferred method)
 
-The image is published to the GitHub Container Registry (https://github.com/orgs/USDA-ARS-GBRU/packages?repo_name=GuideMaker). It is built on a patched Ubuntu 24.04 base, runs as a non-root user and is scanned for known vulnerabilities on every pull request. The image name still ends in `-avx` for compatibility with earlier releases.
+The image is published to the GitHub Container Registry (https://github.com/orgs/USDA-ARS-GBRU/packages?repo_name=GuideMaker). It is built on a patched Ubuntu 24.04 base, runs as a non-root user and is scanned for known vulnerabilities on every pull request. It is built for `linux/amd64` and `linux/arm64`, and does not require AVX. Earlier releases were published as `guidemaker-avx` and `guidemaker-nonavx`. `guidemaker-nonavx` has been removed, and `guidemaker-avx` is still updated for now but will be removed in a later release, so please switch to `guidemaker`.
 
 ```bash
-docker pull ghcr.io/usda-ars-gbru/guidemaker-avx
+docker pull ghcr.io/usda-ars-gbru/guidemaker
 ```
 
 See [Running the docker image](#running-the-docker-image) below for usage.
@@ -200,20 +200,20 @@ The version of GuideMaker is shown at the bottom of the page.
 Command line usage: mount a local folder so the container can read your genome and write results (here the current directory, which must be writable), and pass the `guidemaker` command:
 
 ```bash
-docker pull ghcr.io/usda-ars-gbru/guidemaker-avx
-docker run --rm ghcr.io/usda-ars-gbru/guidemaker-avx guidemaker -h
+docker pull ghcr.io/usda-ars-gbru/guidemaker
+docker run --rm ghcr.io/usda-ars-gbru/guidemaker guidemaker -h
 
 # Example: run on a genome in the current directory, writing results to ./OUTDIR.
 # --user makes the files belong to you instead of the container's user.
 docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/data -w /data \
-    ghcr.io/usda-ars-gbru/guidemaker-avx \
+    ghcr.io/usda-ars-gbru/guidemaker \
     guidemaker -i Carsonella_ruddii.gbk -p NGG -o OUTDIR
 ```
 
 Web App usage:
 
 ```bash
-docker run --rm -p 8501:8501 ghcr.io/usda-ars-gbru/guidemaker-avx
+docker run --rm -p 8501:8501 ghcr.io/usda-ars-gbru/guidemaker
 ```
 Now if you open your browser you can access the app at `http://127.0.0.1:8501`.
 
