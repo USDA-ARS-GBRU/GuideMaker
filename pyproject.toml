@@ -18,7 +18,7 @@ classifiers = [
     "Development Status :: 3 - Alpha"
 ]
 dependencies = [
-    "biopython>=1.81",
+    "biopython>=1.88",           # CVE-2025-68463 (Bio.Entrez XXE) fixed in 1.87; NEXUS parsing fix in 1.88
     "numpy>=2.0,<3",              # pyarrow>=26 requires NumPy 2
     "pandas>=2.2.2,<2.3",         # first pandas release supporting NumPy 2
     "pyarrow>=26.0.1",            # CVE-2026-111497 (Brotli bundled in wheels before 26.0.1)

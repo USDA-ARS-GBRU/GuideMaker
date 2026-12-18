@@ -52,7 +52,11 @@ jobs:
         id: meta
         uses: docker/metadata-action@v6
         with:
-          images: ghcr.io/usda-ars-gbru/guidemaker-avx
+          # Publish under both names for now. guidemaker-avx is the old name and is
+          # kept only so existing pulls keep working; it will be removed in a later release.
+          images: |
+            ghcr.io/usda-ars-gbru/guidemaker
+            ghcr.io/usda-ars-gbru/guidemaker-avx
           tags: |
             # If a Git tag like v1.2.3 is pushed, generate: :1.2.3, :1.2, :1, and :latest
             type=semver,pattern={{version}}
