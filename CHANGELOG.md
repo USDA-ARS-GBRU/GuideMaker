@@ -2,6 +2,7 @@
 
 * The Docker image is now published as `ghcr.io/usda-ars-gbru/guidemaker` for `linux/amd64` and `linux/arm64`. `guidemaker-avx` is still updated for now but is deprecated and will be removed in a later release. `guidemaker-nonavx` has been removed.
 * The image does not require AVX. It uses the portable `nmslib` build, as does a standard `pip install`. The README previously said otherwise. Compiling `nmslib` with AVX2 gives only a few percent in published tests, so one portable image is published.
+* Raised the minimum `biopython` to 1.88, which includes the fixes for CVE-2025-68463 (`Bio.Entrez` XXE, fixed in 1.87) and a NEXUS parsing security fix. GuideMaker does not use either module, but a higher minimum keeps scanners from flagging older allowed versions.
 * Added a Bioconda recipe (`bioconda/meta.yaml`) for the maintainers to submit to `bioconda-recipes`.
 
 # v0.5.0

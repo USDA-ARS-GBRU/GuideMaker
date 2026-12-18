@@ -32,7 +32,7 @@ requirements:
     - setuptools-scm >=8
   run:
     - python >=3.11
-    - biopython >=1.81
+    - biopython >=1.88
     - numpy >=2.0,<3
     - pandas >=2.2.2,<2.3
     - pyarrow >=26.0.1
